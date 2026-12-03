@@ -622,3 +622,62 @@ footer p {
     .pitch { padding: 48px 5%;}
     .pitch-video { width: 100%; }   
 }
+
+/* Acessibilidade -contraste */
+
+body.contraste {
+    background-color: #101B16 !important;
+    color: #F8F6EF !important;
+}
+
+/* Links */
+body.contraste a {
+    color: #FFD166 !important;
+}
+
+/* Botões: altera somente as cores */
+body.contraste button,
+body.contraste .btn,
+body.contraste .btn-produtos {
+    background-color: #F4B400 !important;
+    color: #101B16 !important;
+    border-color: #F4B400 !important;
+}
+
+/* Botões de acessibilidade */
+body.contraste .acessibilidade button {
+    background-color: transparent !important;
+    color: #F8F6EF !important;
+    border: 1px solid #F8F6EF !important;
+}
+
+/* Acessibilidade */
+.acessibilidade {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    justify-content: flex-start;
+}
+
+.acessibilidade button {
+    padding: 8px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 20px;
+    background-color: #17391F;
+    color: white;
+}
+
+body.contraste .produtor,
+body.contraste .cidade {
+    color: #17391F !important;
+}
+
+body.contraste .info h3 {
+    color: #17391F !important;
+}
+
+body.contraste .card-passos h3,
+body.contraste .card-passos p {
+    color: #17391F !important;
+}
