@@ -376,6 +376,7 @@ nav {
 .campo input:focus,
 .campo select:focus {
     border-color: var(--verde-secundario);
+    box-shadow: 0 0 0 2px rgba(31, 90, 46, .14);
 }
  
 .campo-busca {
@@ -386,6 +387,31 @@ nav {
     position: relative;
 }
  
+.input-icone::before,
+.input-icone::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+.input-icone::before {
+    top: 9px;
+    left: 10px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--verde-secundario);
+    border-radius: 50%;
+}
+
+.input-icone::after {
+    top: 20px;
+    left: 21px;
+    width: 5px;
+    border-top: 1.5px solid var(--verde-secundario);
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
 .input-icone ion-icon {
     position: absolute;
     left: 10px;
@@ -395,7 +421,7 @@ nav {
     pointer-events: none;
 }
  
-.input-icone input {
+.campo-busca .input-icone input {
     width: 100%;
     padding-left: 32px;
 }
@@ -464,6 +490,29 @@ nav {
     font-size: 11px;
     cursor: pointer;
 }
+
+.btn-limpar {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--verde-secundario);
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--verde-secundario);
+    font: 600 11px 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.btn-limpar:hover {
+    background: var(--verde-secundario);
+    color: var(--branco);
+}
+
+.btn-limpar:focus-visible,
+.btn-interesse:focus-visible {
+    outline: 3px solid var(--amarelo-destaque);
+    outline-offset: 2px;
+}
  
 .check input {
     width: 14px;
@@ -496,6 +545,21 @@ nav {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     padding: 0 20px 20px;
+}
+
+.card-produto[hidden] {
+    display: none;
+}
+
+.estado-vazio {
+    grid-column: 1 / -1;
+    padding: 28px 16px;
+    border: 1px dashed var(--borda);
+    border-radius: 8px;
+    color: var(--verde-suave);
+    background: var(--branco);
+    font-size: 13px;
+    text-align: center;
 }
  
 .card-produto {
@@ -623,6 +687,10 @@ nav {
     .campo-busca,
     .campo select,
     .campo-slider {
+        width: 100%;
+    }
+
+    .btn-limpar {
         width: 100%;
     }
 }
