@@ -7,6 +7,7 @@
     <title>Produtos | Agrotech | BRASIL</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/produtores.css">
+    <link rel="stylesheet" href="../css/modal-interesse.css">
 </head>
  
 <body>
@@ -280,6 +281,122 @@
         </div>
     </footer>
  
+    <!-- ===== Modal "Tenho interesse" ===== -->
+    <!-- O <dialog> já fecha com Esc e mantém o foco dentro dele -->
+    <dialog class="modal" id="modalInteresse" aria-labelledby="modalTitulo">
+
+        <!-- Tela 1: formulário -->
+        <form class="modal-form" id="formInteresse" novalidate>
+            <header class="modal-cabecalho">
+                <h2 class="modal-titulo" id="modalTitulo">Manifestar interesse</h2>
+                <button type="button" class="modal-fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+            </header>
+
+            <div class="modal-corpo">
+                <!-- Resumo do produto (preenchido pelo JavaScript) -->
+                <section class="modal-produto" aria-label="Produto selecionado">
+                    <img id="modalImagem" src="" alt="">
+                    <div class="modal-produto-info">
+                        <div class="modal-produto-topo">
+                            <h3 class="modal-produto-nome" id="modalNome"></h3>
+                            <strong class="modal-produto-preco" id="modalPreco"></strong>
+                        </div>
+                        <p class="modal-produto-produtor" id="modalProdutor"></p>
+                        <span class="modal-estoque" id="modalEstoque"></span>
+                    </div>
+                </section>
+
+                <!-- Campos ocultos: identificam produto e produtor no envio -->
+                <input type="hidden" name="produto" id="produtoNome">
+                <input type="hidden" name="produtor" id="produtorNome">
+                <input type="hidden" name="unidade" id="produtoUnidade">
+
+                <fieldset class="modal-grupo">
+                    <legend>Seu pedido</legend>
+                    <div class="modal-linha">
+                        <div class="modal-campo">
+                            <label for="itemInteresse">Item de interesse</label>
+                            <input type="text" id="itemInteresse" readonly>
+                        </div>
+                        <div class="modal-campo">
+                            <label for="quantidade">
+                                Quantidade desejada <span id="unidadeLabel"></span>
+                                <span class="obrigatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text" id="quantidade" name="quantidade" inputmode="decimal"
+                                placeholder="Ex.: 10" required
+                                aria-describedby="quantidadeAjuda quantidadeErro">
+                            <small class="modal-ajuda" id="quantidadeAjuda"></small>
+                            <small class="modal-erro" id="quantidadeErro" aria-live="polite"></small>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="modal-grupo">
+                    <legend>Seus dados</legend>
+                    <div class="modal-campo">
+                        <label for="nomeCompleto">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <input type="text" id="nomeCompleto" name="nome" autocomplete="name"
+                            placeholder="Ex.: Maria da Silva" required aria-describedby="nomeCompletoErro">
+                        <small class="modal-erro" id="nomeCompletoErro" aria-live="polite"></small>
+                    </div>
+
+                    <div class="modal-linha">
+                        <div class="modal-campo">
+                            <label for="documento">CPF ou CNPJ <span class="obrigatorio" aria-hidden="true">*</span></label>
+                            <input type="text" id="documento" name="documento" inputmode="numeric"
+                                maxlength="18" placeholder="000.000.000-00" required
+                                aria-describedby="documentoErro">
+                            <small class="modal-erro" id="documentoErro" aria-live="polite"></small>
+                        </div>
+                        <div class="modal-campo">
+                            <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" autocomplete="email"
+                                placeholder="voce@email.com" required aria-describedby="emailErro">
+                            <small class="modal-erro" id="emailErro" aria-live="polite"></small>
+                        </div>
+                    </div>
+
+                    <div class="modal-campo">
+                        <label for="mensagem">Mensagem para o produtor <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <textarea id="mensagem" name="mensagem" maxlength="500"
+                            placeholder="Ex.: Olá! Posso retirar amanhã pela manhã. Vocês aceitam Pix?"
+                            required aria-describedby="mensagemErro"></textarea>
+                        <small class="modal-erro" id="mensagemErro" aria-live="polite"></small>
+                    </div>
+                </fieldset>
+            </div>
+
+            <footer class="modal-rodape">
+                <button type="button" class="modal-btn modal-btn-secundario" data-fechar-modal>Cancelar</button>
+                <button type="submit" class="modal-btn modal-btn-primario">Enviar interesse</button>
+            </footer>
+        </form>
+
+        <!-- Tela 2: confirmação (aparece depois do envio) -->
+        <section class="modal-sucesso" id="sucessoInteresse" hidden aria-live="polite">
+            <header class="modal-cabecalho">
+                <h2 class="modal-titulo">Interesse enviado!</h2>
+                <button type="button" class="modal-fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+            </header>
+            <div class="modal-corpo">
+                <div class="sucesso-icone" aria-hidden="true">&#10003;</div>
+                <p class="sucesso-texto">O produtor recebeu sua manifestação de interesse e vai responder pelo e-mail informado.</p>
+                <dl class="sucesso-resumo">
+                    <div><dt>Produto</dt><dd id="sucessoProduto"></dd></div>
+                    <div><dt>Produtor</dt><dd id="sucessoProdutor"></dd></div>
+                    <div><dt>Quantidade</dt><dd id="sucessoQuantidade"></dd></div>
+                    <div><dt>Resposta em</dt><dd id="sucessoEmail"></dd></div>
+                </dl>
+            </div>
+            <footer class="modal-rodape">
+                <button type="button" class="modal-btn modal-btn-primario" id="btnConcluir" data-fechar-modal>Concluir</button>
+            </footer>
+        </section>
+    </dialog>
+
+    <script src="../js/modal-interesse.js"></script>
+
     <script>
         // Atualiza o valor e o preenchimento do slider de distância
         const slider = document.getElementById('distancia');
