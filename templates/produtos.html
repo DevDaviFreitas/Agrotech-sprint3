@@ -117,11 +117,10 @@
  
         <!-- ===== Filtros + resultados ===== -->
         <section class="catalogo">
-            <form class="filtros" onsubmit="return false">
+            <form class="filtros" id="filtrosProdutos" role="search">
                 <div class="campo campo-busca">
                     <label for="busca">Busca</label>
                     <div class="input-icone">
-                        
                         <input type="search" id="busca" placeholder="Produto, produtor ou cidade">
                     </div>
                 </div>
@@ -159,15 +158,17 @@
                     <input type="checkbox" id="soExcedentes">
                     <span>Só excedentes</span>
                 </label>
+
+                <button class="btn-limpar" type="button" id="limparFiltros">Limpar filtros</button>
             </form>
  
             <section class="resultado">
-                <h3 class="resultado-titulo">6 produtos encontrados</h3>
+                <h3 class="resultado-titulo" id="totalProdutos" aria-live="polite"></h3>
                 <p class="resultado-descricao">Alimentos de produtores da região.</p>
             </section>
  
             <section class="grid-produtos">
-                <article class="card-produto">
+                <article class="card-produto" data-categoria="legumes" data-distancia="12" data-preco="3.5" data-excedente="true">
                     <div class="foto">
                         <img src="../imagens/Tomate.jpg" alt="Caixa de tomates">
                         <span class="selo">Excedente</span>
@@ -185,7 +186,7 @@
                     <button type="button" class="btn-interesse">Tenho interesse</button>
                 </article>
  
-                <article class="card-produto">
+                <article class="card-produto" data-categoria="folhas" data-distancia="12" data-preco="2" data-excedente="true">
                     <div class="foto">
                         <img src="../imagens/Alface.png" alt="Cesta de alface crespa">
                         <span class="tag">Folhas</span>
@@ -202,7 +203,7 @@
                     <button type="button" class="btn-interesse">Tenho interesse</button>
                 </article>
  
-                <article class="card-produto">
+                <article class="card-produto" data-categoria="raizes" data-distancia="12" data-preco="2.8" data-excedente="false">
                     <div class="foto">
                         <img src="../imagens/Cenouras.png" alt="Cesta de cenouras">
                         <span class="tag">Raízes e tubérculos</span>
@@ -218,7 +219,7 @@
                     <button type="button" class="btn-interesse">Tenho interesse</button>
                 </article>
  
-                <article class="card-produto">
+                <article class="card-produto" data-categoria="folhas" data-distancia="18" data-preco="2.5" data-excedente="false">
                     <div class="foto">
                         <img src="../imagens/Couve.png" alt="Caixa de couve manteiga">
                         <span class="tag">Folhas</span>
@@ -234,7 +235,7 @@
                     <button type="button" class="btn-interesse">Tenho interesse</button>
                 </article>
  
-                <article class="card-produto">
+                <article class="card-produto" data-categoria="ovos" data-distancia="35" data-preco="12" data-excedente="false">
                     <div class="foto">
                         <img src="../imagens/Ovos.png" alt="Caixa de ovos caipiras">
                         <span class="tag">Ovos e laticínios</span>
@@ -250,7 +251,7 @@
                     <button type="button" class="btn-interesse">Tenho interesse</button>
                 </article>
  
-                <article class="card-produto">
+                <article class="card-produto" data-categoria="legumes" data-distancia="9" data-preco="3" data-excedente="true">
                     <div class="foto">
                         <img src="../imagens/Abobrinha.png" alt="Caixa de abobrinha italiana">
                         <span class="tag">Legumes</span>
@@ -266,6 +267,7 @@
                     <strong class="preco">R$ 3,00 <small>/ kg</small></strong>
                     <button type="button" class="btn-interesse">Tenho interesse</button>
                 </article>
+                <p class="estado-vazio" id="estadoVazio" hidden>Nenhum produto encontrado com esses filtros. Tente alterar os critérios da busca.</p>
             </section>
         </section>
     </main>
@@ -396,20 +398,7 @@
     </dialog>
 
     <script src="../js/modal-interesse.js"></script>
-
-    <script>
-        // Atualiza o valor e o preenchimento do slider de distância
-        const slider = document.getElementById('distancia');
-        const saida = document.getElementById('distOut');
- 
-        function atualizarSlider() {
-            const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
-            slider.style.setProperty('--valor', pct + '%');
-            saida.textContent = slider.value + ' km';
-        }
-        slider.addEventListener('input', atualizarSlider);
-        atualizarSlider();
-    </script>
+    <script src="../js/produtos.js"></script>
 </body>
  
 </html>
